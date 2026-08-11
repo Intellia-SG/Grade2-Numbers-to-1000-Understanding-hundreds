@@ -1,93 +1,66 @@
 // src/components/IntroScreen.jsx
 import React from 'react';
 
-const PHASES = [
-  { key: 'wonder',   emoji: '🔍', label: 'Wonder',   desc: 'Discover the mystery' },
-  { key: 'story',    emoji: '📖', label: 'Story',    desc: 'Learn with Mei Ling' },
-  { key: 'simulate', emoji: '🧪', label: 'Simulate', desc: 'Build with blocks' },
-  { key: 'play',     emoji: '🎮', label: 'Play',     desc: '100 fun challenges' },
-  { key: 'reflect',  emoji: '📓', label: 'Reflect',  desc: 'Show what you know' },
+const PHASE_CARDS = [
+  { key: 'wonder',   icon: '🤔', title: 'Wonder',   desc: 'A math mystery!' },
+  { key: 'story',    icon: '📖', title: 'Story',    desc: 'The market count' },
+  { key: 'simulate', icon: '🧪', title: 'Simulate', desc: '3 Station Sandbox' },
+  { key: 'play',     icon: '🎮', title: 'Practice', desc: '100 challenges' },
+  { key: 'reflect',  icon: '📓', title: 'Reflect',  desc: 'Quiz & review' },
 ];
 
 export default function IntroScreen({ onStart, onResume, hasSession }) {
   return (
-    <div className="intro-screen">
+    <div className="home-screen-container">
 
-      {/* Curriculum badge */}
-      <div className="intro-badge">✨ Intellia SG · Grade 2 Maths · Lesson 1.4</div>
-
-      {/* Title */}
-      <div className="intro-hero">
-        <h1 className="intro-title">
-          Numbers to <span>1000</span>
-        </h1>
-        <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem,2.5vw,1.3rem)', color: 'var(--text-secondary)', marginTop: 0 }}>
-          Understanding Hundreds
-        </p>
+      {/* Top Pill Badge */}
+      <div className="home-top-badge">
+        ✨ Grade 2 Math
       </div>
 
-      {/* Mascot */}
-      <div className="mascot-container">
-        <div className="mascot">🤖</div>
-        <div className="speech-bubble">
-          Ready to master numbers to 1000? 🔢
-        </div>
+      {/* Main Titles */}
+      <h1 className="home-hero-title">
+        Numbers to 1000
+      </h1>
+      <div className="home-hero-subtitle">
+        Understanding Hundreds, Tens & Ones!
       </div>
 
-      {/* Description */}
-      <p className="intro-subtitle">
-        Join Mei Ling at the wet market and discover how{' '}
-        <strong style={{ color: 'var(--gold)' }}>hundreds, tens, and ones</strong>{' '}
-        work together to build any number up to 1000!
-      </p>
-
-      {/* Journey map */}
-      <div className="intro-journey-map">
-        <h3 className="intro-journey-title">Your Learning Journey</h3>
-        <div className="intro-journey-steps">
-          {PHASES.map((p, i) => (
-            <div key={p.key} className="intro-journey-step">
-              <div className="intro-journey-icon">{p.emoji}</div>
-              <div className="intro-journey-info">
-                <div className="intro-journey-label">{p.label}</div>
-                <div className="intro-journey-desc">{p.desc}</div>
-              </div>
-              {i < PHASES.length - 1 && <div className="intro-journey-arrow">→</div>}
-            </div>
-          ))}
-        </div>
+      {/* Hero Description Box */}
+      <div className="home-hero-box">
+        Let's master counting, place value, comparing, and ordering numbers up to 1000! 🌌
       </div>
 
-      {/* Resume banner */}
+      {/* 5 Phase Cards Row */}
+      <div className="home-phase-cards">
+        {PHASE_CARDS.map(card => (
+          <div key={card.key} className="home-phase-card">
+            <div className="home-phase-icon">{card.icon}</div>
+            <div className="home-phase-title">{card.title}</div>
+            <div className="home-phase-desc">{card.desc}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Resume banner if active session */}
       {hasSession && (
-        <div className="intro-resume-banner">
+        <div className="intro-resume-banner" style={{ marginBottom: 20 }}>
           <span style={{ fontSize: 26 }}>🔄</span>
           <p>You have a saved session! Resume from where you left off?</p>
           <button className="btn btn-success btn-sm" onClick={onResume}>Resume</button>
         </div>
       )}
 
-      {/* CTA */}
-      <div className="intro-buttons">
-        <button className="btn btn-primary btn-lg" onClick={onStart} style={{ borderRadius: '999px' }}>
-          {hasSession ? '🆕 Start Fresh' : '🚀 Begin Your Journey!'}
-        </button>
-      </div>
+      {/* Primary CTA Button */}
+      <button className="home-journey-btn" onClick={onStart}>
+        🚀 Begin Your Journey!
+      </button>
 
-      {/* Feature cards */}
-      <div className="feature-cards">
-        <div className="feature-card">
-          <div className="feature-card-icon">⏱️</div>
-          <div className="feature-card-label">~16 minutes</div>
-        </div>
-        <div className="feature-card">
-          <div className="feature-card-icon">🎯</div>
-          <div className="feature-card-label">100 Challenges</div>
-        </div>
-        <div className="feature-card">
-          <div className="feature-card-icon">🏅</div>
-          <div className="feature-card-label">8 Badges</div>
-        </div>
+      {/* Bottom Feature Badges */}
+      <div className="home-bottom-badges">
+        <div className="home-badge-pill">🎯 100 Questions</div>
+        <div className="home-badge-pill">🔢 Numbers to 1000</div>
+        <div className="home-badge-pill">🏆 Badges & XP</div>
       </div>
 
     </div>

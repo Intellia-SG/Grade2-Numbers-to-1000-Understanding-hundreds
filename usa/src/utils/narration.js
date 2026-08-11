@@ -16,7 +16,7 @@ export function wonderNarration() {
 // ─── Phase 2 — Story panels ──────────────────────────────────────
 export function storyPanel1Narration() {
   return [
-    say("Mei Ling goes to the wet market with her grandmother every Saturday."),
+    say("Wei Ming goes to the wet market with his grandmother every Saturday."),
     say("Today they are counting eggs for a big order!"),
   ];
 }
@@ -38,7 +38,7 @@ export function storyPanel3Narration() {
 
 export function storyPanel4Narration() {
   return [
-    say("Mei Ling finds two full trays, three rows of ten, and five single eggs."),
+    say("Wei Ming finds two full trays, three rows of ten, and five single eggs."),
     emphasize("That gives us two hundred and thirty-five eggs altogether!"),
   ];
 }

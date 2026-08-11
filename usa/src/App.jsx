@@ -17,7 +17,7 @@ const PHASES = [
   { key: 'wonder',   label: 'Wonder',   emoji: '🔍', showInBar: true,  num: '01' },
   { key: 'story',    label: 'Story',    emoji: '📖', showInBar: true,  num: '02' },
   { key: 'simulate', label: 'Simulate', emoji: '🧪', showInBar: true,  num: '03' },
-  { key: 'play',     label: 'Play',     emoji: '🎮', showInBar: true,  num: '04' },
+  { key: 'play',     label: 'Practice', emoji: '🎮', showInBar: true,  num: '04' },
   { key: 'reflect',  label: 'Reflect',  emoji: '📓', showInBar: true,  num: '05' },
   { key: 'results',  label: 'Results',  emoji: '🏆', showInBar: false },
 ];
@@ -165,16 +165,6 @@ export default function App() {
       <FloatingNumbers />
       <div className="app-container">
 
-        {/* ─── Audio toggle (fixed top-right) ─── */}
-        <button
-          className="audio-toggle-btn"
-          style={{ position: 'fixed', top: 16, right: 16, zIndex: 200 }}
-          onClick={() => setAudioOn(a => !a)}
-          aria-label={audioOn ? 'Mute audio' : 'Enable audio'}
-        >
-          {audioOn ? '🔊' : '🔇'}
-        </button>
-
         {/* ─── Journey bar (fixed top-center) ─── */}
         {showNav && (
           <nav className="journey-bar" aria-label="Lesson phases">
@@ -213,8 +203,33 @@ export default function App() {
           </button>
         )}
 
-        {/* ─── Main phase content ─── */}
-        <div style={{ width: '100%', paddingTop: showNav ? '64px' : '0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        {/* ─── Main phase content wrapper (centered around inner rectangle) ─── */}
+        <div style={{
+          position: 'relative',
+          width: '100%',
+          maxWidth: '760px',
+          paddingTop: showNav ? '64px' : '0',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          margin: '0 auto',
+        }}>
+
+          {/* Audio toggle speaker button positioned right near the top-right of inner rectangle */}
+          <button
+            className="audio-toggle-btn inner-audio-toggle"
+            style={{
+              position: 'absolute',
+              top: showNav ? '74px' : '16px',
+              right: '16px',
+              zIndex: 300,
+            }}
+            onClick={() => setAudioOn(a => !a)}
+            aria-label={audioOn ? 'Mute audio' : 'Enable audio'}
+            title={audioOn ? 'Mute sound/narration' : 'Enable sound/narration'}
+          >
+            {audioOn ? '🔊' : '🔇'}
+          </button>
 
           {gs.phase === 'intro' && (
             <IntroScreen

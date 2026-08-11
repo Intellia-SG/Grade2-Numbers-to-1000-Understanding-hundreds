@@ -36,17 +36,17 @@ export default function WonderPhase({ audioEnabled, onComplete }) {
     <div className="wonder-phase">
       {/* Hook card */}
       <div className="wonder-hook-card">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginBottom: 8 }}>
-          <span style={{ fontSize: 28 }}>🍢</span>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(16px,3vw,22px)', color: '#C0392B' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 12 }}>
+          <span style={{ fontSize: 36 }}>🍢</span>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.6rem,3.5vw,2.4rem)', color: '#ffc107', textShadow: '0 2px 10px rgba(0,0,0,0.4)' }}>
             The Hawker Uncle's Fishballs
           </h2>
-          <span style={{ fontSize: 28 }}>🍢</span>
+          <span style={{ fontSize: 36 }}>🍢</span>
         </div>
 
-        <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 16 }}>
-          A hawker uncle has <strong style={{ color: '#C0392B' }}>one hundred fishballs</strong> on each tray.
-          He has <strong style={{ color: '#C0392B' }}>three full trays</strong>.
+        <p style={{ fontSize: 'clamp(1.25rem,2.6vw,1.65rem)', color: '#ffffff', lineHeight: 1.65, marginBottom: 20, fontWeight: 600 }}>
+          A hawker uncle has <strong style={{ color: '#ffc107', fontWeight: 900 }}>one hundred fishballs</strong> on each tray.
+          He has <strong style={{ color: '#ffc107', fontWeight: 900 }}>three full trays</strong>.
           How many fishballs is that?
         </p>
 
@@ -79,38 +79,38 @@ export default function WonderPhase({ audioEnabled, onComplete }) {
         </div>
 
         {!revealed.every(Boolean) && (
-          <p className="wonder-hint-text">
+          <p className="wonder-hint-text" style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--gold-light)' }}>
             👆 Click each tray to reveal how many fishballs are inside!
           </p>
         )}
 
         {allRevealed && !showAnswer && (
-          <div style={{ marginTop: 16 }}>
+          <div style={{ marginTop: 20 }}>
             <div className="wonder-equation">
-              <span style={{ background: '#E8F0FE', borderRadius: 8, padding: '4px 12px', color: 'var(--blue-deep)' }}>100</span>
+              <span style={{ background: '#E8F0FE', borderRadius: 10, padding: '6px 16px', color: 'var(--blue-deep)' }}>100</span>
               <span>+</span>
-              <span style={{ background: '#E8F0FE', borderRadius: 8, padding: '4px 12px', color: 'var(--blue-deep)' }}>100</span>
+              <span style={{ background: '#E8F0FE', borderRadius: 10, padding: '6px 16px', color: 'var(--blue-deep)' }}>100</span>
               <span>+</span>
-              <span style={{ background: '#E8F0FE', borderRadius: 8, padding: '4px 12px', color: 'var(--blue-deep)' }}>100</span>
+              <span style={{ background: '#E8F0FE', borderRadius: 10, padding: '6px 16px', color: 'var(--blue-deep)' }}>100</span>
               <span>=</span>
-              <span style={{ background: '#FFF3E0', borderRadius: 8, padding: '4px 12px', color: 'var(--orange-deep)', fontWeight: 900 }}>???</span>
+              <span style={{ background: '#FFF3E0', borderRadius: 10, padding: '6px 16px', color: 'var(--orange-deep)', fontWeight: 900 }}>???</span>
             </div>
-            <p style={{ fontSize: 15, color: 'var(--text-secondary)', margin: '8px 0 16px' }}>
+            <p style={{ fontSize: '1.25rem', color: '#ffffff', fontWeight: 700, margin: '12px 0 20px' }}>
               Can you work it out? Three lots of 100 is...
             </p>
-            <button className="btn btn-orange wonder-reveal-btn" onClick={handleRevealAnswer}>
+            <button className="btn btn-orange wonder-reveal-btn" onClick={handleRevealAnswer} style={{ fontSize: '1.3rem', padding: '16px 36px' }}>
               🎉 Reveal the Answer!
             </button>
           </div>
         )}
 
         {showAnswer && (
-          <div style={{ marginTop: 16 }}>
-            <div className="wonder-answer-reveal">
+          <div style={{ marginTop: 20 }}>
+            <div className="wonder-answer-reveal" style={{ fontSize: '2.2rem' }}>
               🍢 300 Fishballs! 🍢
             </div>
-            <p style={{ marginTop: 12, fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              <strong>3 hundreds = 300!</strong> That's the power of hundreds.
+            <p style={{ marginTop: 16, fontSize: '1.3rem', color: '#ffffff', lineHeight: 1.6, fontWeight: 600 }}>
+              <strong style={{ color: '#ffc107', fontWeight: 900 }}>3 hundreds = 300!</strong> That's the power of hundreds.
               We can count big numbers quickly when we group in hundreds.
             </p>
           </div>
@@ -118,27 +118,27 @@ export default function WonderPhase({ audioEnabled, onComplete }) {
       </div>
 
       {/* Base-10 blocks visual */}
-      <div className="card card-wide" style={{ padding: '20px', background: 'linear-gradient(135deg, #E8F0FE, #D0E4FF)' }}>
-        <p style={{ textAlign: 'center', fontWeight: 700, color: 'var(--blue-deep)', marginBottom: 12, fontSize: 14 }}>
+      <div className="card card-wide" style={{ padding: '24px', background: 'linear-gradient(135deg, #E8F0FE, #D0E4FF)' }}>
+        <p style={{ textAlign: 'center', fontWeight: 800, color: 'var(--blue-deep)', marginBottom: 14, fontSize: '1.2rem' }}>
           Each blue flat = 100 fishballs
         </p>
-        <div style={{ display: 'flex', gap: 16, justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 18, justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
           {TRAYS.map((_, i) => (
             <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-              <HundredFlat size={56} label={true} animated={revealed[i]} />
-              <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--blue-primary)' }}>
+              <HundredFlat size={64} label={true} animated={revealed[i]} />
+              <span style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--blue-primary)' }}>
                 {revealed[i] ? '100' : '???'}
               </span>
             </div>
           ))}
           {showAnswer && (
             <>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: 'var(--blue-deep)' }}>=</span>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: 'var(--blue-deep)' }}>=</span>
               <div style={{
                 background: 'var(--blue-primary)', color: 'white',
-                borderRadius: 12, padding: '10px 20px',
-                fontFamily: 'var(--font-display)', fontSize: 32,
-                boxShadow: '0 4px 12px rgba(74,144,217,0.4)',
+                borderRadius: 14, padding: '12px 24px',
+                fontFamily: 'var(--font-display)', fontSize: 36,
+                boxShadow: '0 4px 14px rgba(74,144,217,0.4)',
                 animation: 'bounceIn 0.5s ease'
               }}>
                 300
@@ -149,9 +149,9 @@ export default function WonderPhase({ audioEnabled, onComplete }) {
       </div>
 
       {/* Mascot + prompt */}
-      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, alignSelf: 'flex-start' }}>
-        <Mascot mood={showAnswer ? 'celebrating' : 'curious'} size={72} />
-        <div className="mascot-bubble">
+      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 14, alignSelf: 'flex-start' }}>
+        <Mascot mood={showAnswer ? 'celebrating' : 'curious'} size={76} />
+        <div className="mascot-bubble" style={{ fontSize: '1.15rem', padding: '14px 20px', maxWidth: '300px' }}>
           {!allRevealed
             ? "Click each tray to see what's inside! 👀"
             : !showAnswer

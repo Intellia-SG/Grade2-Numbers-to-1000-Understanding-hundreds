@@ -1,4 +1,13 @@
 {
+  "name": "grade2-numbers-to-1000-understanding-hundreds",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix usa run dev",
+    "build": "npm --prefix usa run build",
+    "preview": "npm --prefix usa run preview"
+  },
   "devDependencies": {
     "vite": "^8.0.16"
   }

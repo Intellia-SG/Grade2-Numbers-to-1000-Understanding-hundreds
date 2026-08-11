@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HundredFlat, TenRod, OneCube, NumberAsBlocks } from '../shared/Base10Block.jsx';
 import PlaceValueChart from '../shared/PlaceValueChart.jsx';
 import Mascot from '../shared/Mascot.jsx';
-import { narrate, stopNarration, SFX } from '../../utils/audio.js';
+import { narrate, stopNarration, SFX, say, think, cheer, encourage, ask } from '../../utils/audio.js';
 import { correctNarration, incorrectNarration } from '../../utils/narration.js';
 import questionBank from '../../data/questionBank.js';
 import { shuffleArray, generateDistractors3Digit, toWordForm } from '../../utils/shuffle.js';
@@ -194,21 +194,46 @@ function BadgeModal({ badgeId, onClose }) {
   );
 }
 
+// ─── Hint Modal ───────────────────────────────────────────────────
+function HintModal({ hintText, hintLevel, onClose }) {
+  return (
+    <div className="feedback-overlay">
+      <div className="feedback-modal hint-modal-content" style={{ borderColor: 'var(--gold)' }}>
+        <div className="feedback-icon">💡</div>
+        <div className="feedback-title" style={{ color: 'var(--gold)' }}>
+          {hintLevel === 1 ? 'Hint #1' : 'Hint #2'}
+        </div>
+        <div className="feedback-explanation">{hintText}</div>
+        <button className="btn btn-gold" style={{ marginTop: 16 }} onClick={onClose}>
+          Got it! 👍
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // ─── Feedback Modal ───────────────────────────────────────────────
+const CELEBRATION_TITLES = ['Excellent! 🎉', 'Fantastic Work! 🌟', 'Brilliant! 🚀', 'Spot On! 🎯', 'Great Job! ⭐'];
+
 function FeedbackModal({ correct, explanation, onContinue }) {
+  const [title] = useState(() => correct
+    ? CELEBRATION_TITLES[Math.floor(Math.random() * CELEBRATION_TITLES.length)]
+    : 'Not quite! 💪'
+  );
+
   return (
     <div className="feedback-overlay">
       <div className={`feedback-modal ${correct ? 'correct-modal' : 'wrong-modal'}`}>
         <div className="feedback-icon">{correct ? '🎉' : '💪'}</div>
         <div className={`feedback-title ${correct ? 'correct' : 'wrong'}`}>
-          {correct ? 'Brilliant!' : 'Not quite!'}
+          {title}
         </div>
         <div className="feedback-explanation">{explanation}</div>
         <button
           className={`btn ${correct ? 'btn-success' : 'btn-primary'}`}
           onClick={onContinue}
         >
-          {correct ? 'Next Question →' : 'I understand, continue →'}
+          {correct ? 'Next Question →' : 'Continue →'}
         </button>
       </div>
     </div>
@@ -260,6 +285,14 @@ export default function PlayPhase({
   const [xpFloatKey, setXpFloatKey] = useState(0);
 
   const question = worldQuestions[qIdx];
+
+  // Voice narration for every question
+  useEffect(() => {
+    if (audioEnabled && question?.questionText) {
+      narrate([ask(question.questionText)]);
+    }
+    return () => stopNarration();
+  }, [question?.id, audioEnabled]);
 
   // Sync to parent
   useEffect(() => {
@@ -389,9 +422,15 @@ export default function PlayPhase({
   }
 
   function handleHint() {
+    let nextLevel = hintLevel;
     if (hintLevel < 2) {
-      setHintLevel(h => h + 1);
-      setShowHint(true);
+      nextLevel = hintLevel + 1;
+      setHintLevel(nextLevel);
+    }
+    setShowHint(true);
+    const text = nextLevel === 1 ? question.hint1 : (question.hint2 || question.hint1);
+    if (audioEnabled && text) {
+      narrate([think(text)]);
     }
   }
 
@@ -512,6 +551,14 @@ export default function PlayPhase({
       </div>
 
       {/* Modals */}
+      {showHint && (
+        <HintModal
+          hintLevel={hintLevel}
+          hintText={hintLevel === 2 ? (question.hint2 || question.hint1) : question.hint1}
+          onClose={() => setShowHint(false)}
+        />
+      )}
+
       {showFeedback && (
         <FeedbackModal
           correct={lastCorrect}

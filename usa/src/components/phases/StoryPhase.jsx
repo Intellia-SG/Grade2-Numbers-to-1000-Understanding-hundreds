@@ -85,14 +85,14 @@ const PANELS = [
     visual: () => (
       <StoryImage
         src="/images/story-panel-1.jpg"
-        alt="Mei Ling at the market with 100 eggs tray"
-        caption="Mei Ling & her grandmother at the market 🧺"
+        alt="Wei Ming at the market with 100 eggs tray"
+        caption="Wei Ming & his grandmother at the market 🧺"
       />
     ),
     content: (
       <>
         <p className="story-panel-text">
-          Mei Ling goes to the wet market with her grandmother every Saturday.
+          <strong>Wei Ming</strong> goes to the wet market with his grandmother every Saturday.
           Today they are counting eggs for a big order!
         </p>
       </>
@@ -159,7 +159,7 @@ const PANELS = [
     content: (
       <>
         <p className="story-panel-text">
-          Mei Ling finds <strong>two full trays</strong>, <strong>three rows of ten</strong>,
+          <strong>Wei Ming</strong> finds <strong>two full trays</strong>, <strong>three rows of ten</strong>,
           and <strong>five single eggs</strong>.
         </p>
         <p className="story-panel-text" style={{ marginTop: 10 }}>

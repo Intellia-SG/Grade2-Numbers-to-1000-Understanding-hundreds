@@ -5,7 +5,7 @@
 import { toWordForm, toExpandedForm } from '../utils/shuffle.js';
 
 // Singapore names & settings for word problems
-const NAMES = ['Wei Ming', 'Priya', 'Raju', 'Ahmad', 'Mei Ling', 'Jun', 'Siti', 'Ryan', 'Xiao Ling', 'Mrs Tan'];
+const NAMES = ['Wei Ming', 'Priya', 'Raju', 'Ahmad', 'Wei Ming', 'Jun', 'Siti', 'Ryan', 'Xiao Ling', 'Mrs Tan'];
 const OBJECTS = ['stickers', 'fishballs', 'eggs', 'muffins', 'books', 'cans of drink', 'beads', 'marbles', 'stamps', 'paper cranes'];
 const SETTINGS = ['hawker centre', 'wet market', 'school canteen', 'library', 'MRT station', 'National Day parade', 'Sports Day', 'community garden'];
 
