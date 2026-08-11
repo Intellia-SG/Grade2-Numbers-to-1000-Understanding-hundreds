@@ -5,10 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "npm --prefix usa run dev",
-    "build": "npm --prefix usa run build",
+    "prebuild": "npm --prefix usa install",
+    "build": "npm --prefix usa run build && node -e \"fs.cpSync('usa/dist', 'dist', {recursive: true})\"",
     "preview": "npm --prefix usa run preview"
   },
   "devDependencies": {
     "vite": "^8.0.16"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.0.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   }
 }
