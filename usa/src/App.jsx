@@ -147,10 +147,7 @@ export default function App() {
   const currentPhaseIdx = BAR_PHASES.findIndex(p => p.key === gs.phase);
 
   function canAccessPhase(phaseKey) {
-    const order = ['wonder', 'story', 'simulate', 'play', 'reflect'];
-    const targetIdx = order.indexOf(phaseKey);
-    if (targetIdx <= 0) return true;
-    return gs.phaseComplete[order[targetIdx - 1]];
+    return BAR_PHASES.some(p => p.key === phaseKey);
   }
 
   function navigateToPhase(phaseKey) {
@@ -185,7 +182,13 @@ export default function App() {
                     >
                       {isCompleted ? '✓' : phase.num}
                     </button>
-                    <span className="journey-step-label">{phase.emoji} {phase.label}</span>
+                    <span
+                      className="journey-step-label"
+                      onClick={() => navigateToPhase(phase.key)}
+                      style={{ cursor: 'pointer' }}
+                    >
+                      {phase.emoji} {phase.label}
+                    </span>
                   </div>
                   {i < BAR_PHASES.length - 1 && (
                     <div className={`journey-connector ${gs.phaseComplete[BAR_PHASES[i].key] ? 'filled' : ''}`} />
